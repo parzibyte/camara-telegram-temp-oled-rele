@@ -275,7 +275,7 @@ bool revisarTelegram(String &apuntadorUltimoEstado)
       if (strcmp(contenidoDelMensaje, "/encender") == 0)
       {
         modoEncendidoFoco = MODO_ENCENDIDO_FOCO::MANUAL;
-        encenderFoco();
+        encenderFocoSiEstaOscuro();
       }
 
       if (strcmp(contenidoDelMensaje, "/apagar") == 0)

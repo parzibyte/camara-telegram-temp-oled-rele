@@ -24,7 +24,7 @@ void taskRevisarPIR(void *)
         detectadaPresenciaConSensorPIR = true;
         if (modoEncendidoFoco == MODO_ENCENDIDO_FOCO::AUTOMATICO)
         {
-          encenderFoco();
+          encenderFocoSiEstaOscuro();
         }
         // On encendido
       }

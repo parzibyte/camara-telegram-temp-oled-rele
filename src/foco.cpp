@@ -1,12 +1,14 @@
 #include "foco.h"
-void encenderFoco()
+void encenderFocoSiEstaOscuro()
 {
-  digitalWrite(PIN_FOCO, HIGH);
-  elFocoEstaEncendido = true;
+  if (estaOscuro())
+  {
+    digitalWrite(PIN_FOCO, HIGH);
+    elFocoEstaEncendido = true;
+  }
 }
 void apagarFoco()
 {
   elFocoEstaEncendido = false;
   digitalWrite(PIN_FOCO, LOW);
 }
-
