@@ -41,8 +41,18 @@ bool inicializarCamara()
   config.frame_size = RESOLUCION_INICIAL;
   config.jpeg_quality = COMPRESION_JPEG_INICIAL; // calidad. Mejor calidad entre menor número. 0-63
   config.fb_count = FB_COUNT_CAMARA;
+  // Mi anterior cámara se quemó o algo con el sol :'( y le puse otra XD pero está de cabeza
+  if (esp_camera_init(&config) != ESP_OK)
+  {
+    return false;
+  }
+  sensor_t *s = esp_camera_sensor_get();
+  if (s != NULL)
+  {
+    s->set_vflip(s, 1);
+  }
 
-  return esp_camera_init(&config) == ESP_OK;
+  return true;
 }
 
 bool configurarSensorCamara(int quality, framesize_t frame_size)
